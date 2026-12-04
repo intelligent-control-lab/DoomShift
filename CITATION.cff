@@ -12,11 +12,12 @@ authors:
     given-names: Changliu
     affiliation: Carnegie Mellon University
 year: 2026
+doi: "10.48550/arXiv.2612.04225"
 url: "https://intelligent-control-lab.github.io/DoomShift/"
 repository-code: "https://github.com/intelligent-control-lab/DoomShift"
 license: MIT
 preferred-citation:
-  type: conference-paper
+  type: article
   title: "DoomShift: How Much Adaptation Do World Models Need Under Domain Shift?"
   authors:
     - family-names: Nagabhirava
@@ -25,5 +26,7 @@ preferred-citation:
       given-names: Keerthana
     - family-names: Liu
       given-names: Changliu
-  collection-title: "CoRL 2026 Workshop on Bringing Physics Simulation and World Models Together for Robotic Manipulation"
+  journal: "arXiv preprint arXiv:2612.04225"
+  doi: "10.48550/arXiv.2612.04225"
+  url: "https://arxiv.org/abs/2612.04225"
   year: 2026

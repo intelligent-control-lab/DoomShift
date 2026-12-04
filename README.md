@@ -2,9 +2,10 @@
 
 **Rohan Nagabhirava, Keerthana Chirumamilla, Changliu Liu** · Carnegie Mellon University
 
-CoRL 2026 Workshops: Bringing Physics Simulation and World Models Together for Robotic Manipulation (PhysWM) and The Action Gap (TAG)
+CoRL 2026 Workshops: PhysWM, The Action Gap (TAG), EEAI and G4DWM-AD
 
 [Project page](https://intelligent-control-lab.github.io/DoomShift/) ·
+[arXiv](https://arxiv.org/abs/2612.04225) ·
 [Paper](https://intelligent-control-lab.github.io/DoomShift/static/DoomShift.pdf) ·
 [Dataset](https://huggingface.co/datasets/RohanNaga/doom-dense-arnold) ·
 [Latents](https://huggingface.co/datasets/RohanNaga/doom-dense-arnold-latents) ·
@@ -92,11 +93,11 @@ Every script documents its full interface and the reasoning behind its defaults 
 ## Citation
 
 ```bibtex
-@inproceedings{nagabhirava2026doomshift,
-  title     = {DoomShift: How Much Adaptation Do World Models Need Under Domain Shift?},
-  author    = {Nagabhirava, Rohan and Chirumamilla, Keerthana and Liu, Changliu},
-  booktitle = {CoRL 2026 Workshop on Bringing Physics Simulation and World Models Together for Robotic Manipulation},
-  year      = {2026}
+@article{nagabhirava2026doomshift,
+  title   = {DoomShift: How Much Adaptation Do World Models Need Under Domain Shift?},
+  author  = {Nagabhirava, Rohan and Chirumamilla, Keerthana and Liu, Changliu},
+  journal = {arXiv preprint arXiv:2612.04225},
+  year    = {2026}
 }
 ```
 
