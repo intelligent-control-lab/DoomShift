@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="DoomShift: a controlled scene shift for world models. On unseen Doom maps, world models largely preserve control but lose the appearance of the new scene; LoRA adaptation on eight episodes restores much of it.">
   <title>DoomShift: How Much Adaptation Do World Models Need Under Domain Shift?</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DoomShift: How Much Adaptation Do World Models Need Under Domain Shift?">
+  <meta property="og:description" content="On unseen Doom maps, world models keep their response to controls but lose the new scene; LoRA adaptation on eight episodes restores much of it.">
+  <meta property="og:url" content="https://intelligent-control-lab.github.io/DoomShift/">
+  <meta property="og:image" content="https://intelligent-control-lab.github.io/DoomShift/static/images/social.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
@@ -13,6 +19,7 @@
     body { font-family: 'Noto Sans', sans-serif; }
     .publication-title, .title { font-family: 'Google Sans', sans-serif; }
     .publication-title { font-size: 2.6rem; }
+    @media screen and (max-width: 768px) { .publication-title { font-size: 1.9rem; } }
     .publication-authors { font-family: 'Google Sans', sans-serif; font-size: 1.25rem; }
     .publication-authors a { color: hsl(204, 86%, 53%); }
     .publication-venue { color: #555; font-size: 1.05rem; margin-top: .4rem; }
@@ -65,10 +72,10 @@
         <source src="static/videos/rollouts_unseen_map07.mp4" type="video/mp4">
       </video>
       <h2 class="subtitle has-text-centered figure-caption">
-        Rollouts on unseen map 7, a map the model never saw in training: each starts from 32 true frames and follows the
+        Rollouts on unseen map 7, a map the model never saw in training: each starts from 32 ground-truth frames and follows the
         recorded actions for 16 tics (shown from tic 4). The zero-shot SD 1.4 U-Net keeps turning, firing and moving with the actions,
         but within a few tics replaces the map's grey walls and brown floor with the dark stone of its training maps.
-        After LoRA adaptation on eight episodes of this map, it keeps the new scene (scene PSNR against the true frame).
+        After LoRA adaptation on eight episodes of this map, it keeps the new scene. The number under each frame is its scene PSNR against the ground truth.
       </h2>
     </div>
   </div>
@@ -91,7 +98,7 @@
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">A controlled scene shift</h2>
     <div class="content">
-      <p>Seventeen Doom maps share one physics and game engine and differ only in layout, textures and lighting. We record 2,412 episodes of the Arnold agent playing deathmatches (about 96 hours of play and 12.1M frames at every engine tic), train on 4 maps and hold out 13. Three pretrained diffusion models become next-tic world models under one recipe: the SD&nbsp;1.4 U-Net (860M), PixArt-&alpha; (628M) and SD&nbsp;3.5 Medium (2.27B), each predicting the next frame from 32 context frames and the buttons executed on them.</p>
+      <p>Seventeen Doom maps share one physics and game engine and differ only in layout, textures and lighting. We record 2,412 episodes of the Arnold agent playing deathmatches (about 96 hours of play and 12.1M frames at every engine tic), train on 4 maps and hold out 13. Three pretrained diffusion models become next-tic world models under one recipe: the SD&nbsp;1.4 U-Net (860M), PixArt-&alpha; (628M) and SD&nbsp;3.5 Medium (2.27B), each predicting the next frame from 32 context frames and the buttons executed on them. We score each prediction one tic ahead against the recorded frame, on the scene: the part of the frame above the HUD, which looks the same on every map.</p>
     </div>
     <img src="static/images/method.png" alt="Method overview: data, models and training, adaptation and decoder fine-tuning, evaluation against the raw frame">
     <p class="figure-caption has-text-centered">(a) Data, (b) models and training, (c) adaptation and decoder fine-tuning, (d) evaluation against the raw frame.</p>
